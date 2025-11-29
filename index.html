@@ -1,0 +1,706 @@
+
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Bahasa Indonesia Kelas 6 SD</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 100%;
+            height: 100%;
+            min-height: 100%;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .screen {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .title {
+            color: #764ba2;
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #667eea;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .instruction-box {
+            background: #f0f4ff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .instruction-box h3 {
+            color: #764ba2;
+            margin-top: 0;
+        }
+
+        .instruction-box ul {
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #f0f4ff;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .score-display {
+            color: #764ba2;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 3px solid #e0e0e0;
+            padding: 18px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+
+        .option.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .result-summary {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .final-score {
+            font-size: 64px;
+            color: #764ba2;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .result-message {
+            font-size: 28px;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        .result-details {
+            background: #f0f4ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 2px solid #e0e0e0;
+            font-size: 20px;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .emoji {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 600px) {
+            .game-container {
+                padding: 15px 10px;
+            }
+
+            .screen {
+                padding: 25px 20px;
+            }
+
+            .title {
+                font-size: 32px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+            }
+
+            .question-text {
+                font-size: 18px;
+            }
+
+            .option {
+                font-size: 16px;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="game-container"><!-- Halaman Judul -->
+   <div id="titleScreen" class="screen active">
+    <div class="emoji">
+     📚
+    </div>
+    <h1 class="title" id="gameTitle">Quiz Bahasa Indonesia</h1>
+    <p class="subtitle" id="welcomeMessage">Kelas 6 SD</p>
+    <div class="instruction-box">
+     <h3>Selamat Datang! 🎉</h3>
+     <p>Ayo uji kemampuan Bahasa Indonesia kamu dengan quiz interaktif ini!</p>
+    </div><button class="btn" id="showInstructionsBtn">Mulai</button>
+   </div><!-- Halaman Petunjuk -->
+   <div id="instructionScreen" class="screen">
+    <h2 class="title">Petunjuk Permainan</h2>
+    <div class="instruction-box">
+     <h3>Cara Bermain:</h3>
+     <ul id="instructionList">
+      <li>Game ini berisi 15 soal tentang Bahasa Indonesia</li>
+      <li>Klik salah satu pilihan jawaban untuk setiap soal</li>
+      <li>Kamu akan langsung tahu jawabannya benar atau salah</li>
+      <li>Setiap jawaban benar mendapat 1 poin</li>
+      <li>Tidak ada batasan waktu, santai saja! ⏰</li>
+      <li>Di akhir, kamu akan lihat skor total kamu</li>
+     </ul>
+    </div><button class="btn" id="startQuizBtn">Mulai Quiz</button>
+   </div><!-- Halaman Soal -->
+   <div id="quizScreen" class="screen">
+    <div class="question-header"><span class="question-number" id="questionNumber">Soal 1 dari 15</span> <span class="score-display" id="currentScore">Skor: 0</span>
+    </div>
+    <div class="question-text" id="questionText"></div>
+    <div class="options" id="optionsContainer"></div>
+    <div id="feedbackContainer"></div><button class="btn" id="nextBtn" style="display: none;">Lanjut</button>
+   </div><!-- Halaman Hasil -->
+   <div id="resultScreen" class="screen">
+    <div class="result-summary">
+     <div class="emoji" id="resultEmoji">
+      🎉
+     </div>
+     <h2 class="title">Quiz Selesai!</h2>
+     <div class="final-score" id="finalScore">
+      0/15
+     </div>
+     <p class="result-message" id="resultMessage">Kerja Bagus!</p>
+    </div>
+    <div class="result-details">
+     <div class="result-item"><span>Total Soal:</span> <span id="totalQuestions">15</span>
+     </div>
+     <div class="result-item"><span>Jawaban Benar:</span> <span id="correctAnswers">0</span>
+     </div>
+     <div class="result-item"><span>Jawaban Salah:</span> <span id="wrongAnswers">0</span>
+     </div>
+     <div class="result-item"><span>Persentase:</span> <span id="percentage">0%</span>
+     </div>
+    </div><button class="btn" id="restartBtn">Main Lagi</button>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            game_title: "Quiz Bahasa Indonesia",
+            welcome_message: "Kelas 6 SD",
+            instruction_text: "Game ini berisi 15 soal tentang Bahasa Indonesia",
+            start_button_text: "Mulai",
+            next_button_text: "Lanjut",
+            finish_button_text: "Selesai",
+            restart_button_text: "Main Lagi",
+            background_color: "#667eea",
+            secondary_color: "#f0f4ff",
+            text_color: "#333333",
+            primary_button_color: "#667eea",
+            accent_color: "#764ba2"
+        };
+
+        const questions = [
+            {
+                question: "Apa sinonim dari kata 'rajin'?",
+                options: ["Malas", "Tekun", "Lelah", "Bodoh"],
+                correct: 1
+            },
+            {
+                question: "Apa antonim dari kata 'gelap'?",
+                options: ["Terang", "Suram", "Redup", "Kelam"],
+                correct: 0
+            },
+            {
+                question: "Manakah kalimat efektif di bawah ini?",
+                options: [
+                    "Saya sudah makan nasi sudah",
+                    "Dia pergi ke pasar untuk membeli sayur",
+                    "Mereka mereka sedang bermain",
+                    "Kami belajar belajar di kelas"
+                ],
+                correct: 1
+            },
+            {
+                question: "Tanda baca yang tepat untuk mengakhiri kalimat tanya adalah...",
+                options: ["Titik (.)", "Tanda tanya (?)", "Tanda seru (!)", "Koma (,)"],
+                correct: 1
+            },
+            {
+                question: "Sinonim dari kata 'pintar' adalah...",
+                options: ["Bodoh", "Cerdas", "Lambat", "Malas"],
+                correct: 1
+            },
+            {
+                question: "Bacalah: 'Ani membeli buku di toko. Buku itu sangat menarik.' Apa yang dibeli Ani?",
+                options: ["Pensil", "Buku", "Tas", "Pulpen"],
+                correct: 1
+            },
+            {
+                question: "Antonim dari kata 'tinggi' adalah...",
+                options: ["Besar", "Pendek", "Lebar", "Panjang"],
+                correct: 1
+            },
+            {
+                question: "Manakah penulisan tanda baca yang benar?",
+                options: [
+                    "Hari ini,aku pergi ke sekolah",
+                    "Hari ini , aku pergi ke sekolah",
+                    "Hari ini, aku pergi ke sekolah",
+                    "Hari ini aku, pergi ke sekolah"
+                ],
+                correct: 2
+            },
+            {
+                question: "Kalimat yang tidak efektif adalah...",
+                options: [
+                    "Ibu memasak di dapur",
+                    "Ayah membaca koran pagi ini",
+                    "Dia yang sedang membaca buku itu",
+                    "Adik bermain di taman"
+                ],
+                correct: 2
+            },
+            {
+                question: "Sinonim dari kata 'indah' adalah...",
+                options: ["Jelek", "Cantik", "Buruk", "Rusak"],
+                correct: 1
+            },
+            {
+                question: "Bacalah: 'Hari ini cuaca sangat panas. Andi minum es teh.' Mengapa Andi minum es teh?",
+                options: [
+                    "Karena lapar",
+                    "Karena cuaca panas",
+                    "Karena haus biasa",
+                    "Karena suka es"
+                ],
+                correct: 1
+            },
+            {
+                question: "Antonim dari kata 'senang' adalah...",
+                options: ["Gembira", "Sedih", "Bahagia", "Riang"],
+                correct: 1
+            },
+            {
+                question: "Tanda baca untuk menunjukkan keheranan atau perintah adalah...",
+                options: ["Titik (.)", "Koma (,)", "Tanda seru (!)", "Titik dua (:)"],
+                correct: 2
+            },
+            {
+                question: "Kalimat yang efektif adalah...",
+                options: [
+                    "Saya suka membaca buku buku cerita",
+                    "Saya suka membaca buku cerita",
+                    "Saya saya suka membaca buku",
+                    "Saya suka buku membaca cerita"
+                ],
+                correct: 1
+            },
+            {
+                question: "Bacalah: 'Tono belajar matematika setiap hari. Dia ingin menjadi juara.' Apa cita-cita Tono?",
+                options: [
+                    "Menjadi guru",
+                    "Menjadi juara",
+                    "Menjadi dokter",
+                    "Menjadi pilot"
+                ],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+
+        const screens = {
+            title: document.getElementById('titleScreen'),
+            instruction: document.getElementById('instructionScreen'),
+            quiz: document.getElementById('quizScreen'),
+            result: document.getElementById('resultScreen')
+        };
+
+        function showScreen(screenName) {
+            Object.values(screens).forEach(screen => screen.classList.remove('active'));
+            screens[screenName].classList.add('active');
+        }
+
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('questionNumber').textContent = `Soal ${currentQuestion + 1} dari ${questions.length}`;
+            document.getElementById('currentScore').textContent = `Skor: ${score}`;
+            document.getElementById('questionText').textContent = question.question;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            document.getElementById('feedbackContainer').innerHTML = '';
+            document.getElementById('nextBtn').style.display = 'none';
+            selectedAnswer = null;
+        }
+
+        function selectAnswer(index) {
+            if (selectedAnswer !== null) return;
+
+            selectedAnswer = index;
+            const question = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, i) => {
+                option.classList.add('disabled');
+                if (i === question.correct) {
+                    option.classList.add('correct');
+                } else if (i === selectedAnswer && i !== question.correct) {
+                    option.classList.add('incorrect');
+                }
+            });
+
+            const feedbackContainer = document.getElementById('feedbackContainer');
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+
+            if (selectedAnswer === question.correct) {
+                score++;
+                feedback.classList.add('correct');
+                feedback.textContent = '✅ Benar! Jawaban kamu tepat!';
+                document.getElementById('currentScore').textContent = `Skor: ${score}`;
+            } else {
+                feedback.classList.add('incorrect');
+                feedback.textContent = `❌ Kurang tepat. Jawaban yang benar: ${question.options[question.correct]}`;
+            }
+
+            feedbackContainer.appendChild(feedback);
+            
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentQuestion < questions.length - 1) {
+                nextBtn.textContent = window.elementSdk?.config?.next_button_text || defaultConfig.next_button_text;
+            } else {
+                nextBtn.textContent = window.elementSdk?.config?.finish_button_text || defaultConfig.finish_button_text;
+            }
+            nextBtn.style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            const percentage = Math.round((score / questions.length) * 100);
+            
+            document.getElementById('finalScore').textContent = `${score}/${questions.length}`;
+            document.getElementById('correctAnswers').textContent = score;
+            document.getElementById('wrongAnswers').textContent = questions.length - score;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+
+            let message, emoji;
+            if (percentage >= 90) {
+                message = 'Luar Biasa! Kamu Hebat! 🌟';
+                emoji = '🏆';
+            } else if (percentage >= 70) {
+                message = 'Bagus Sekali! Pertahankan! 👍';
+                emoji = '⭐';
+            } else if (percentage >= 50) {
+                message = 'Cukup Baik! Tetap Semangat! 💪';
+                emoji = '😊';
+            } else {
+                message = 'Jangan Menyerah! Coba Lagi! 📚';
+                emoji = '💪';
+            }
+
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultEmoji').textContent = emoji;
+
+            showScreen('result');
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = null;
+            showScreen('title');
+        }
+
+        document.getElementById('showInstructionsBtn').addEventListener('click', () => {
+            showScreen('instruction');
+        });
+
+        document.getElementById('startQuizBtn').addEventListener('click', () => {
+            showScreen('quiz');
+            loadQuestion();
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+        document.getElementById('restartBtn').addEventListener('click', restartQuiz);
+
+        async function onConfigChange(config) {
+            const gameTitle = config.game_title || defaultConfig.game_title;
+            const welcomeMessage = config.welcome_message || defaultConfig.welcome_message;
+            const startButtonText = config.start_button_text || defaultConfig.start_button_text;
+            const nextButtonText = config.next_button_text || defaultConfig.next_button_text;
+            const restartButtonText = config.restart_button_text || defaultConfig.restart_button_text;
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryButtonColor = config.primary_button_color || defaultConfig.primary_button_color;
+            const accentColor = config.accent_color || defaultConfig.accent_color;
+
+            document.getElementById('gameTitle').textContent = gameTitle;
+            document.getElementById('welcomeMessage').textContent = welcomeMessage;
+            document.getElementById('showInstructionsBtn').textContent = startButtonText;
+            document.getElementById('restartBtn').textContent = restartButtonText;
+
+            document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${accentColor} 100%)`;
+            
+            const titles = document.querySelectorAll('.title');
+            titles.forEach(title => {
+                title.style.color = accentColor;
+            });
+
+            const subtitles = document.querySelectorAll('.subtitle, .question-number');
+            subtitles.forEach(subtitle => {
+                subtitle.style.color = backgroundColor;
+            });
+
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.style.background = primaryButtonColor;
+            });
+
+            const instructionBoxes = document.querySelectorAll('.instruction-box');
+            instructionBoxes.forEach(box => {
+                box.style.background = secondaryColor;
+                box.style.borderLeftColor = backgroundColor;
+            });
+
+            const questionTexts = document.querySelectorAll('.question-text');
+            questionTexts.forEach(text => {
+                text.style.color = textColor;
+            });
+
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.style.color = textColor;
+            });
+        }
+
+        const element = {
+            defaultConfig,
+            onConfigChange,
+            mapToCapabilities: (config) => ({
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.secondary_color || defaultConfig.secondary_color,
+                        set: (value) => {
+                            config.secondary_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.primary_button_color || defaultConfig.primary_button_color,
+                        set: (value) => {
+                            config.primary_button_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ primary_button_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || defaultConfig.accent_color,
+                        set: (value) => {
+                            config.accent_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            }),
+            mapToEditPanelValues: (config) => new Map([
+                ["game_title", config.game_title || defaultConfig.game_title],
+                ["welcome_message", config.welcome_message || defaultConfig.welcome_message],
+                ["instruction_text", config.instruction_text || defaultConfig.instruction_text],
+                ["start_button_text", config.start_button_text || defaultConfig.start_button_text],
+                ["next_button_text", config.next_button_text || defaultConfig.next_button_text],
+                ["finish_button_text", config.finish_button_text || defaultConfig.finish_button_text],
+                ["restart_button_text", config.restart_button_text || defaultConfig.restart_button_text]
+            ])
+        };
+
+        if (window.elementSdk) {
+            window.elementSdk.init(element);
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a62047ee52b582b',t:'MTc2NDQxODM5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
